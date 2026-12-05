@@ -1,35 +1,33 @@
 name: ControllerLED
 options:
-bundleIdPrefix: de.tecali
-deploymentTarget:
-iOS: "15.0"
+  bundleIdPrefix: de.tecali
+  deploymentTarget:
+    iOS: "15.0"
 targets:
-ControllerLED:
-type: application
-platform: iOS
-sources:
-  - path: ControllerLED
-info:
-  path: ControllerLED/Info.plist
-  properties:
-    CFBundleDisplayName: Controller LED
-    CFBundleShortVersionString: "1.0"
-    CFBundleVersion: "1"
-    UILaunchScreen: {}
-    UISupportedInterfaceOrientations:
-      - UIInterfaceOrientationPortrait
-    UIBackgroundModes:
-      - audio
-      - location
-    NSLocationWhenInUseUsageDescription: "Location is only used to keep the app running in the background. It never leaves your device."
-    NSLocationAlwaysAndWhenInUseUsageDescription: "Location is only used to keep the app running in the background. It never leaves your device."
-settings:
-  base:
-    PRODUCT_BUNDLE_IDENTIFIER: de.tecali.ControllerLED
-    CODE_SIGNING_ALLOWED: NO
-    CODE_SIGNING_REQUIRED: NO
-    CODE_SIGNING_IDENTITY: ""
-    DEVELOPMENT_TEAM: ""
-    PROVISIONING_PROFILE: ""
-    TARGETED_DEVICE_FAMILY: "1"
-    SWIFT_VERSION: "5.9"
+  ControllerLED:
+    type: application
+    platform: iOS
+    sources:
+      - path: ControllerLED
+    info:
+      path: ControllerLED/Info.plist
+      properties:
+        CFBundleDisplayName: Controller LED
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIBackgroundModes:
+          - audio
+          - location
+        NSLocationWhenInUseUsageDescription: "Location is only used to keep the app running in the background. It never leaves your device."
+        NSLocationAlwaysAndWhenInUseUsageDescription: "Location is only used to keep the app running in the background. It never leaves your device."
+    settings:
+      base:
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+        DEVELOPMENT_TEAM: ""
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.9"

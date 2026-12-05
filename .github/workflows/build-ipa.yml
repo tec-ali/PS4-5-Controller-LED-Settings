@@ -1,0 +1,46 @@
+name: Build unsigned iOS IPA
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build iOS app for generic arm64 device
+        run: |
+          xcodebuild \
+            -project ControllerLED.xcodeproj \
+            -scheme ControllerLED \
+            -configuration Release \
+            -sdk iphoneos \
+            -arch arm64 \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            BUILD_DIR=build \
+            build
+
+      - name: Package IPA archive
+        run: |
+          mkdir -p build/Payload ipa_out
+          cp -R build/Release-iphoneos/ControllerLED.app build/Payload/
+          cd build && zip -qry ../ipa_out/ControllerLED.ipa Payload
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ControllerLED-ipa
+          path: ipa_out/ControllerLED.ipa
