@@ -1,0 +1,47 @@
+name: Build ControllerLED
+
+on:
+push:
+branches: [ "**" ]
+pull_request:
+branches: [ "**" ]
+workflow_dispatch:
+
+jobs:
+build:
+runs-on: macos-14
+steps:
+  - name: Checkout repository
+    uses: actions/checkout@v4
+
+  - name: Install XcodeGen
+    run: brew install xcodegen
+
+  - name: Generate Xcode project
+    run: xcodegen generate
+
+  - name: Build unsigned iOS app
+    run: |
+      xcodebuild build \
+        -project ControllerLED.xcodeproj \
+        -scheme ControllerLED \
+        -sdk iphoneos \
+        -destination 'generic/platform=iOS' \
+        -configuration Release \
+        -derivedDataPath build/DerivedData \
+        CODE_SIGNING_ALLOWED=NO \
+        CODE_SIGNING_REQUIRED=NO \
+        CODE_SIGN_IDENTITY="" \
+        DEVELOPMENT_TEAM=""
+
+  - name: Package unsigned IPA
+    run: |
+      mkdir -p Payload
+      cp -R build/DerivedData/Build/Products/Release-iphoneos/ControllerLED.app Payload/
+      zip -r ControllerLED-unsigned.ipa Payload
+
+  - name: Upload IPA artifact
+    uses: actions/upload-artifact@v4
+    with:
+      name: ControllerLED-unsigned-ipa
+      path: ControllerLED-unsigned.ipa
